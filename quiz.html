@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>كويز الفوازير</title>
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+    margin-top: 50px;
+    background-color: #f2f2f2;
+  }
+  h1 { color: #0066cc; }
+  .question {
+    margin: 20px 0;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+  button:hover { background-color: #45a049; }
+  .options { text-align: left; display: inline-block; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h1>🎯 كويز الفوازير الجغرافية</h1>
+<p>اختر الإجابة الصحيحة لكل سؤال ثم اضغط على "عرض النتيجة"</p>
+
+<form id="quizForm">
+  <!-- سؤال 1 -->
+  <div class="question">1. ما هي أكبر دولة في العالم؟</div>
+  <div class="options">
+    <label><input type="radio" name="q1" value="a"> أ) كندا</label><br>
+    <label><input type="radio" name="q1" value="b"> ب) روسيا</label><br>
+    <label><input type="radio" name="q1" value="c"> ج) الصين</label><br>
+    <label><input type="radio" name="q1" value="d"> د) الولايات المتحدة</label>
+  </div>
+
+  <!-- سؤال 2 -->
+  <div class="question">2. ما هي أعلى قمة في العالم؟</div>
+  <div class="options">
+    <label><input type="radio" name="q2" value="a"> أ) كليمنجارو</label><br>
+    <label><input type="radio" name="q2" value="b"> ب) إيفرست</label><br>
+    <label><input type="radio" name="q2" value="c"> ج) توبقال</label><br>
+    <label><input type="radio" name="q2" value="d"> د) الهيمالايا</label>
+  </div>
+
+  <!-- سؤال 3 -->
+  <div class="question">3. ما هي عاصمة الصين؟</div>
+  <div class="options">
+    <label><input type="radio" name="q3" value="a"> أ) طوكيو</label><br>
+    <label><input type="radio" name="q3" value="b"> ب) بكين</label><br>
+    <label><input type="radio" name="q3" value="c"> ج) شنغهاي</label><br>
+    <label><input type="radio" name="q3" value="d"> د) هونغ كونغ</label>
+  </div>
+
+  <!-- سؤال 4 -->
+  <div class="question">4. ما هي أصغر دولة في العالم؟</div>
+  <div class="options">
+    <label><input type="radio" name="q4" value="a"> أ) موناكو</label><br>
+    <label><input type="radio" name="q4" value="b"> ب) سان مارينو</label><br>
+    <label><input type="radio" name="q4" value="c"> ج) الفاتيكان</label><br>
+    <label><input type="radio" name="q4" value="d"> د) مالطا</label>
+  </div>
+
+  <button type="button" onclick="checkAnswers()">عرض النتيجة</button>
+</form>
+
+<p id="result" style="font-weight:bold; margin-top:20px;"></p>
+
+<script>
+function checkAnswers() {
+  let score = 0;
+
+  // الإجابات الصحيحة
+  const answers = {
+    q1: "b", // روسيا
+    q2: "b", // إيفرست
+    q3: "b", // بكين
+    q4: "c"  // الفاتيكان
+  };
+
+  // فحص الإجابات
+  for (let q in answers) {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+    if (selected && selected.value === answers[q]) {
+      score++;
+    }
+  }
+
+  // عرض النتيجة
+  const result = document.getElementById("result");
+  result.textContent = `درجتك هي ${score} من 4 🎉`;
+  if (score === 4) {
+    result.style.color = "green";
+  } else if (score >= 2) {
+    result.style.color = "orange";
+  } else {
+    result.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>
+
